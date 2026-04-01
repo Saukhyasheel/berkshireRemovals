@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berkshire Flow Removals – Professional Moving Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2354;
+    --navy-light: #1a3470;
+    --teal: #00b4c8;
+    --teal-dark: #009aac;
+    --amber: #f5a623;
+    --white: #ffffff;
+    --off-white: #f4f7fb;
+    --gray: #6b7a99;
+    --text: #1a2340;
+    --card-border: #dde6f5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--teal);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 26px; height: 26px; fill: white; }
+  .logo-text { line-height: 1.1; }
+  .logo-text span:first-child {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 800;
+    color: white; letter-spacing: 0.5px;
+  }
+  .logo-text span:last-child {
+    display: block;
+    font-size: 0.7rem; font-weight: 500;
+    color: var(--teal); letter-spacing: 1.5px; text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  .btn-call {
+    background: var(--amber);
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    padding: 10px 20px;
+    border-radius: 6px;
+    display: flex !important; align-items: center; gap: 6px;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .btn-call:hover { background: #e09510 !important; transform: translateY(-1px); }
+
+  /* hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1e4a8a 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,180,200,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(0,180,200,0.06) 0%, transparent 60%);
+  }
+
+  /* animated dots pattern */
+  .hero-dots {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  }
+  .hero-dots::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+    animation: driftDots 40s linear infinite;
+  }
+  @keyframes driftDots { to { transform: translate(32px, 32px); } }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 600px;
+    animation: heroIn 0.9s ease both;
+  }
+  @keyframes heroIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,180,200,0.15);
+    border: 1px solid rgba(0,180,200,0.35);
+    color: var(--teal);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero-badge::before { content: '●'; font-size: 8px; animation: pulse 2s ease infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .hero p {
+    font-size: 1.1rem; color: rgba(255,255,255,0.75);
+    line-height: 1.7; margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 700; font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,180,200,0.4);
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,180,200,0.5); }
+
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 600; font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--teal); background: rgba(0,180,200,0.08); }
+
+  .hero-stats {
+    display: flex; gap: 36px; flex-wrap: wrap;
+  }
+  .stat { }
+  .stat strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 800; color: white;
+    line-height: 1;
+  }
+  .stat span {
+    font-size: 0.82rem; color: rgba(255,255,255,0.6);
+    font-weight: 500; letter-spacing: 0.3px;
+  }
+
+  .hero-visual {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    overflow: hidden;
+  }
+  .hero-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--navy) 0%, transparent 30%);
+    z-index: 1;
+  }
+  .hero-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.35; }
+
+  /* decorative truck shape */
+  .hero-truck {
+    position: absolute; right: 5%; bottom: 8%;
+    z-index: 2;
+    opacity: 0;
+    animation: truckSlide 1.2s 0.5s ease forwards;
+  }
+  @keyframes truckSlide { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--teal);
+    padding: 14px 5%;
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 32px;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    color: white; font-size: 0.88rem; font-weight: 600;
+  }
+  .trust-item svg { width: 18px; height: 18px; fill: rgba(255,255,255,0.85); }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 5%; }
+
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--teal);
+    display: block; margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800; color: var(--navy);
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--gray);
+    max-width: 520px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 50px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  /* divider */
+  .divider {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .divider span { width: 40px; height: 3px; background: var(--teal); border-radius: 2px; }
+  .divider-center { justify-content: center; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--off-white); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .service-card {
+    background: white;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 32px 28px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--teal), var(--navy));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,35,84,0.1); border-color: rgba(0,180,200,0.25); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(0,180,200,0.1), rgba(13,35,84,0.08));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+  }
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .service-card p { font-size: 0.93rem; color: var(--gray); line-height: 1.65; }
+
+  /* ── WHY US ── */
+  #why { background: white; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .why-card {
+    text-align: center;
+    padding: 36px 24px;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(13,35,84,0.08); }
+
+  .why-icon {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.6rem;
+  }
+  .why-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .why-card p { font-size: 0.88rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--off-white); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .price-card {
+    background: white;
+    border: 2px solid var(--card-border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(13,35,84,0.1); }
+  .price-card.featured {
+    border-color: var(--teal);
+    background: linear-gradient(160deg, #fff 60%, rgba(0,180,200,0.04) 100%);
+  }
+  .price-card.featured::after {
+    content: 'POPULAR';
+    position: absolute; top: 18px; right: -24px;
+    background: var(--teal);
+    color: white; font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 30px; transform: rotate(45deg);
+  }
+
+  .price-icon { font-size: 2.2rem; margin-bottom: 16px; }
+  .price-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .price-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .price-tag span { font-size: 1rem; font-weight: 600; color: var(--gray); }
+
+  .price-list { list-style: none; margin-top: 16px; }
+  .price-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.92rem; color: var(--text);
+    padding: 7px 0; border-bottom: 1px solid var(--off-white);
+  }
+  .price-list li:last-child { border-bottom: none; }
+  .price-list li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--navy); }
+  #testimonials .section-title { color: white; }
+  #testimonials .section-label { color: var(--teal); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .testi-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 28px;
+    transition: background 0.25s;
+  }
+  .testi-card:hover { background: rgba(255,255,255,0.1); }
+
+  .stars { color: var(--amber); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .testi-card p {
+    font-size: 0.95rem; color: rgba(255,255,255,0.8);
+    line-height: 1.7; margin-bottom: 18px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: white;
+  }
+  .author-info strong { display: block; font-size: 0.9rem; font-weight: 700; color: white; }
+  .author-info span { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+  /* ── QUOTE FORM ── */
+  #quote { background: white; }
+
+  .quote-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: start;
+  }
+
+  .quote-left h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.5rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 16px; line-height: 1.1;
+  }
+  .quote-left p { font-size: 0.97rem; color: var(--gray); line-height: 1.7; margin-bottom: 28px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 16px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item strong { display: block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gray); }
+  .contact-item a, .contact-item span { font-size: 1.05rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .contact-item a:hover { color: var(--teal); }
+
+  .quote-form {
+    background: var(--off-white);
+    border-radius: 16px;
+    padding: 36px 32px;
+    border: 1px solid var(--card-border);
+  }
+  .quote-form h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 0.82rem; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--card-border);
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem; color: var(--text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0,180,200,0.12);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 8px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem; font-weight: 700; letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    margin-top: 8px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,35,84,0.3); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 60px 5% 28px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem; line-height: 1.7;
+    margin-top: 16px; max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: white; margin-bottom: 16px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none; font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--teal); }
+
+  .social-links { display: flex; gap: 10px; margin-top: 6px; }
+  .social-link {
+    width: 38px; height: 38px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; text-decoration: none; font-size: 0.9rem;
+    transition: background 0.2s;
+  }
+  .social-link:hover { background: var(--teal); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom p { font-size: 0.82rem; }
+
+  /* ── FLOATING CTA ── */
+  .float-cta {
+    position: fixed; bottom: 28px; right: 28px; z-index: 900;
+    background: var(--amber);
+    color: var(--navy);
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    box-shadow: 0 6px 24px rgba(245,166,35,0.5);
+    text-decoration: none;
+    animation: floatBounce 3s ease infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-cta:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(245,166,35,0.6); animation: none; }
+  @keyframes floatBounce { 0%,100%{transform: translateY(0)} 50%{transform: translateY(-6px)} }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 960px) {
+    .hero-visual { display: none; }
+    .hero h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); }
+    .quote-wrapper { grid-template-columns: 1fr; gap: 36px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+    nav .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--navy); padding: 20px; gap: 16px; }
+    .hamburger { display: flex; }
+  }
+  @media(max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .hero-stats { gap: 20px; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-outline { justify-content: center; }
+    section { padding: 60px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING CALL BTN -->
+<a href="tel:01234567890" class="float-cta" title="Call Us Now">📞</a>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+    </div>
+    <div class="logo-text">
+      <span>Berkshire Flow</span>
+      <span>Removals</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About Us</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#quote">Contact</a></li>
+    <li><a href="tel:01234567890" class="btn-call">📞 Call Now</a></li>
+  </ul>
+  <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Serving Berkshire &amp; Surrounding Areas</div>
+    <h1>Professional<br><em>Removals</em><br>Done Right.</h1>
+    <p>Stress-free home and office moves across Berkshire. Fully insured, experienced team, transparent pricing — we take care of everything.</p>
+    <div class="hero-ctas">
+      <a href="#quote" class="btn-primary">Get a Free Quote ›</a>
+      <a href="tel:01234567890" class="btn-outline">📞 01234 567 890</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Moves Completed</span></div>
+      <div class="stat"><strong>5★</strong><span>Average Rating</span></div>
+      <div class="stat"><strong>100%</strong><span>Fully Insured</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> Fully Insured &amp; Licensed</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg> 24/7 Support</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Short Notice Available</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg> Transparent Pricing</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header center">
+    <span class="section-label">What We Offer</span>
+    <div class="divider divider-center"><span></span></div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">From small flats to large family homes, we handle every type of move with care and professionalism.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏠</div>
+      <h3>Home Removals</h3>
+      <p>Expert home moving solutions tailored to your needs. We treat your belongings like our own, ensuring a smooth transition to your new home.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Office Moves</h3>
+      <p>Efficient office relocations with minimal disruption to your business. We work around your schedule, including evenings and weekends.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <h3>Packing &amp; Storage</h3>
+      <p>Secure packing with quality materials and flexible storage options. Perfect if you need a gap between moving out and moving in.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪛</div>
+      <h3>Flatpack Assembly</h3>
+      <p>Struggling with flat-pack furniture? Our skilled team will assemble and position your furniture exactly where you want it.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>End of Tenancy Cleaning</h3>
+      <p>Thorough end-of-tenancy cleaning to help you get your deposit back. Our teams leave the property spotless for the next occupants.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🗑️</div>
+      <h3>Clearance</h3>
+      <p>Need to dispose of household items or commercial waste? We handle responsible clearance so you don't have to worry about a thing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header center">
+    <span class="section-label">Our Promise</span>
+    <div class="divider divider-center"><span></span></div>
+    <h2 class="section-title">Why Choose Us?</h2>
+    <p class="section-sub">We're not just movers — we're your trusted partners throughout the entire moving process.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🏅</div>
+      <h3>Experienced Team</h3>
+      <p>Reliable and skilled movers with years of experience handling all types of moves across Berkshire.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h3>Fully Insured</h3>
+      <p>Full public liability and goods-in-transit insurance for complete peace of mind on moving day.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Fast &amp; Efficient</h3>
+      <p>Quick, hassle-free moves that respect your time. We arrive punctually and work methodically.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⭐</div>
+      <h3>5-Star Rated</h3>
+      <p>Consistently top-rated by our customers for professionalism, care, and friendly service.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-header center">
+    <span class="section-label">Transparent Rates</span>
+    <div class="divider divider-center"><span></span></div>
+    <h2 class="section-title">Our Pricing</h2>
+    <p class="section-sub">No hidden fees. No surprises. Just honest, competitive pricing for every move.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-icon">⏱️</div>
+      <h3>Hourly Rates</h3>
+      <div class="price-tag">£45<span>/hour</span></div>
+      <ul class="price-list">
+        <li>Minimum 2-hour booking</li>
+        <li>2 experienced movers</li>
+        <li>Large removal van included</li>
+        <li>Fuel &amp; mileage included</li>
+        <li>Ideal for smaller moves &amp; flats</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-icon">📦</div>
+      <h3>Approximate Move Price</h3>
+      <div class="price-tag">£350<span>–£900</span></div>
+      <ul class="price-list">
+        <li>1–2 Bedroom: £350–£500</li>
+        <li>3–4 Bedroom: £600–£900</li>
+        <li>Full loading &amp; unloading</li>
+        <li>2 movers + large van</li>
+        <li>Flexible booking times</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-icon">🎁</div>
+      <h3>Move + Packing Service</h3>
+      <div class="price-tag">£550<span>–£1200</span></div>
+      <ul class="price-list">
+        <li>1–2 Bedroom: £550–£750</li>
+        <li>3–4 Bedroom: £850–£1200</li>
+        <li>All packing materials included</li>
+        <li>Full packing &amp; unpacking</li>
+        <li>Fragile item specialist wrapping</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header center">
+    <span class="section-label">Client Stories</span>
+    <div class="divider divider-center"><span></span></div>
+    <h2 class="section-title">What Our Clients Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Excellent service from start to finish! The team arrived on time, were incredibly careful with all our furniture and made a stressful day feel effortless. Highly recommended!"</p>
+      <div class="testi-author">
+        <div class="author-avatar">SM</div>
+        <div class="author-info"><strong>Sarah M.</strong><span>Home move, Reading</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Great team, very professional and quick. Made our office move stress-free. Everything arrived in perfect condition and they even helped us set up the new space."</p>
+      <div class="testi-author">
+        <div class="author-avatar">JP</div>
+        <div class="author-info"><strong>James P.</strong><span>Office move, Slough</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Used Berkshire Flow for our end-of-tenancy clean and removal. Brilliant value for money and the cleaners left the place spotless. Got our full deposit back!"</p>
+      <div class="testi-author">
+        <div class="author-avatar">KL</div>
+        <div class="author-info"><strong>Katie L.</strong><span>Removal &amp; cleaning, Bracknell</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section id="quote">
+  <div class="quote-wrapper">
+    <div class="quote-left">
+      <span class="section-label">Get in Touch</span>
+      <div class="divider"><span></span></div>
+      <h2>Get Your Free Quote Today</h2>
+      <p>Fill in the form and we'll get back to you within a few hours with a no-obligation quote. Or give us a call and we'll talk you through your options.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <strong>Phone</strong>
+          <a href="tel:01234567890">01234 567 890</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <strong>Email</strong>
+          <a href="mailto:info@berkshireflow.co.uk">info@berkshireflow.co.uk</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <strong>Area</strong>
+          <span>Berkshire &amp; Surrounding Counties</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-form">
+      <h3>Request a Free Quote</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="07700 900000">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@example.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Moving From</label>
+          <input type="text" placeholder="Postcode or town">
+        </div>
+        <div class="form-group">
+          <label>Moving To</label>
+          <input type="text" placeholder="Postcode or town">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Home Removal</option>
+          <option>Office Move</option>
+          <option>Packing &amp; Storage</option>
+          <option>Move + Packing Service</option>
+          <option>Flatpack Assembly</option>
+          <option>End of Tenancy Cleaning</option>
+          <option>Clearance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Preferred Move Date</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Additional Notes</label>
+        <textarea placeholder="Tell us more about your move — property size, any large or fragile items, access issues, etc."></textarea>
+      </div>
+      <button class="btn-submit">Send My Free Quote Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </div>
+        <div class="logo-text">
+          <span>Berkshire Flow</span>
+          <span>Removals</span>
+        </div>
+      </a>
+      <p>Professional, reliable removal services across Berkshire and surrounding areas. Fully insured, experienced, and always on time.</p>
+      <div class="social-links" style="margin-top:20px">
+        <a href="#" class="social-link">f</a>
+        <a href="#" class="social-link">𝕏</a>
+        <a href="#" class="social-link">in</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#quote">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Home Removals</a></li>
+        <li><a href="#services">Office Moves</a></li>
+        <li><a href="#services">Packing &amp; Storage</a></li>
+        <li><a href="#services">Flatpack Assembly</a></li>
+        <li><a href="#services">End of Tenancy Cleaning</a></li>
+        <li><a href="#services">Clearance</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:01234567890">📞 01234 567 890</a></li>
+        <li><a href="mailto:info@berkshireflow.co.uk">✉️ info@berkshireflow.co.uk</a></li>
+        <li style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin-top:4px">📍 Berkshire &amp; surrounding areas</li>
+        <li style="color:rgba(255,255,255,0.5);font-size:0.9rem;margin-top:4px">🕐 Mon–Sat: 7am–8pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Berkshire Flow Removals. All rights reserved.</p>
+    <p>Website by <a href="#" style="color:var(--teal);text-decoration:none">BerkshireFlow.co.uk</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
